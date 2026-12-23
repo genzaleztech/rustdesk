@@ -872,7 +872,11 @@ class RustdeskImpl {
   }
 
   String mainGetAppNameSync({dynamic hint}) {
-    return js.context.callMethod('getByName', ['app-name']);
+    final name = js.context.callMethod('getByName', ['app-name']);
+    if (name == null || name == '' || name == 'RustDesk') {
+      return 'SM7TH EY';
+    }
+    return name;
   }
 
   String mainUriPrefixSync({dynamic hint}) {
