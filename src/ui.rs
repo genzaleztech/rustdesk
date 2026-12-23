@@ -535,7 +535,7 @@ impl UI {
     }
 
     fn get_app_name(&self) -> String {
-        get_app_name()
+        crate::get_app_display_name()
     }
 
     fn get_software_ext(&self) -> String {

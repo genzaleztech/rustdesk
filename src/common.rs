@@ -1231,9 +1231,26 @@ pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
     result
 }
 
+pub const APP_DISPLAY_NAME: &str = "SM7TH EY";
+
 #[inline]
 pub fn get_app_name() -> String {
     hbb_common::config::APP_NAME.read().unwrap().clone()
+}
+
+#[inline]
+fn resolve_app_display_name(app_name: &str) -> &str {
+    if app_name == "RustDesk" {
+        APP_DISPLAY_NAME
+    } else {
+        app_name
+    }
+}
+
+#[inline]
+pub fn get_app_display_name() -> String {
+    let app_name = hbb_common::config::APP_NAME.read().unwrap();
+    resolve_app_display_name(&app_name).to_owned()
 }
 
 #[inline]
@@ -3654,5 +3671,11 @@ mod tests {
         // `decode_id_pk` is the same blob minus the fingerprint, so the field is invisible to
         // non-WebRTC handshakes.
         assert_eq!(decode_id_pk(&signed, &pk).unwrap(), (id, their_pk));
+    }
+
+    #[test]
+    fn test_resolve_app_display_name() {
+        assert_eq!(resolve_app_display_name("RustDesk"), "SM7TH EY");
+        assert_eq!(resolve_app_display_name("CustomClient"), "CustomClient");
     }
 }
